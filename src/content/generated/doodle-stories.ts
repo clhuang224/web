@@ -2,6 +2,20 @@
 import type { MarkdownStory } from '../../domain/markdown'
 
 export const doodleStories: Readonly<Partial<Record<string, MarkdownStory>>> = {
+  '10': {
+    date: '2017/09/07 01:41',
+    timestamp: '20170907014100',
+    blocks: [
+      {
+        kind: 'paragraph',
+        spans: [
+          {
+            text: '化石的日常',
+          },
+        ],
+      },
+    ],
+  },
   '13': {
     date: '2021/02/13 13:44',
     timestamp: '20210213134400',

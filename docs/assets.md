@@ -2,9 +2,9 @@
 
 ## Provenance And Preservation
 
-The fourteen raster illustrations are original doodles by the maintainer, previously used as Facebook covers during 2016–2023. Each supplied image is 851 × 315 pixels. Dates and original writing are supplied for IDs 01, 02, 04, and 13; the remaining individual dates and official artwork titles are unassigned.
+The fourteen raster illustrations are original doodles by the maintainer, previously used as Facebook covers during 2016–2023. Each supplied image is 851 × 315 pixels. Dates and original writing are supplied for IDs 01, 02, 04, 10, and 13; the remaining individual dates and official artwork titles are unassigned.
 
-Dated filenames use `YYYYMMddHHmmss` with unavailable components filled with zeroes; the four supplied times have minute precision, so their seconds are `00`. Undated files are named by ID, such as `doodle-03.png`. The project does not title or describe the doodles; only the maintainer's Markdown writing is published with them. These filename tokens do not assert a timezone or precision beyond the supplied date. Two-digit IDs preserve export order independently of filenames and do not assert chronological order. They remain the drawing IDs in page URLs such as `/drawing/04`, so renumbering a drawing changes its public URL. The original image bytes, dimensions, colors, and SVG contents have been preserved.
+Dated filenames use `YYYYMMddHHmmss` with unavailable components filled with zeroes; the five supplied times have minute precision, so their seconds are `00`. Undated files are named by ID, such as `doodle-03.png`. The project does not title or describe the doodles; only the maintainer's Markdown writing is published with them. These filename tokens do not assert a timezone or precision beyond the supplied date. Two-digit IDs preserve export order independently of filenames and do not assert chronological order. They remain the drawing IDs in page URLs such as `/drawing/04`, so renumbering a drawing changes its public URL. The original image bytes, dimensions, colors, and SVG contents have been preserved.
 
 ## Doodles
 
@@ -19,7 +19,7 @@ Dated filenames use `YYYYMMddHHmmss` with unavailable components filled with zer
 | 07  | [doodle-07.png](../public/images/doodles/doodle-07.png)           | `Property 1=Variant7.png`    |
 | 08  | [doodle-08.png](../public/images/doodles/doodle-08.png)           | `Property 1=Variant8.png`    |
 | 09  | [doodle-09.png](../public/images/doodles/doodle-09.png)           | `Property 1=Variant9.png`    |
-| 10  | [doodle-10.png](../public/images/doodles/doodle-10.png)           | `Property 1=Variant10.png`   |
+| 10  | [20170907014100.png](../public/images/doodles/20170907014100.png) | `Property 1=Variant10.png`   |
 | 11  | [doodle-11.png](../public/images/doodles/doodle-11.png)           | `Property 1=Variant11.png`   |
 | 12  | [doodle-12.png](../public/images/doodles/doodle-12.png)           | `Property 1=Variant12.png`   |
 | 13  | [20210213134400.png](../public/images/doodles/20210213134400.png) | `Property 1=Variant13.png`   |
@@ -27,7 +27,7 @@ Dated filenames use `YYYYMMddHHmmss` with unavailable components filled with zer
 
 Each doodle also has a derived 24-pixel-wide PNG placeholder, generated into `src/content/generated/doodle-placeholders.ts` by `pnpm run generate:placeholders`. Regenerate it whenever a doodle is added, renamed, or replaced.
 
-The confirmed displayed dates are `2021/07/30 23:07` for ID 01, `2018/05/05 21:14` for ID 02, `2017/09/28 20:06` for ID 04, and `2021/02/13 13:44` for ID 13. ID 02 was renamed from `doodle-02.png`; ID 04 was renamed from `doodle-04.png`. Story text retains its original language and wording in every interface locale; ID 02's supplied note is English.
+The confirmed displayed dates are `2021/07/30 23:07` for ID 01, `2018/05/05 21:14` for ID 02, `2017/09/28 20:06` for ID 04, `2017/09/07 01:41` for ID 10, and `2021/02/13 13:44` for ID 13. ID 02 was renamed from `doodle-02.png`; ID 04 was renamed from `doodle-04.png`; ID 10 was renamed from `doodle-10.png`. Story text retains its original language and wording in every interface locale; ID 02's supplied note is English.
 
 Edit original writing in `src/content/doodles/<ID>.md`. The optional quoted `date` frontmatter produces the timestamp filename token; no date means the ID filename remains in use. `pnpm run generate:content` parses these sources into `src/content/generated/doodle-stories.ts` for Lynx rendering. Generated modules live in `src/content/generated/` and are never edited by hand. Development watches the Markdown files, and the production build regenerates their data before compiling the application.
 
