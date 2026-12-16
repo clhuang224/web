@@ -110,7 +110,23 @@ function timestampForDate(date) {
 }
 
 export function parseMarkdownStory(source) {
-  const { data, content } = matter(source)
+  return parseStory(matter(source), false)
+}
+
+export function parseDoodleSource(name, source) {
+  const {
+    data: { id, ...data },
+    content,
+  } = matter(source)
+  if (typeof id !== 'string' || !/^\d{2}$/.test(id) || id === '00')
+    throw new Error('Provide a quoted two-digit drawing ID.')
+  const story = parseStory({ data, content }, true)
+  const expected = `${story.timestamp ?? `doodle-${id}`}.md`
+  if (name !== expected) throw new Error(`Expected filename ${expected}`)
+  return { id, story }
+}
+
+function parseStory({ data, content }, allowDateOnly) {
   if (Object.keys(data).some((key) => key !== 'date'))
     throw new Error(
       'Only the optional date field belongs in content frontmatter.',
@@ -126,8 +142,8 @@ export function parseMarkdownStory(source) {
       'Quote the date as YYYY/MM/DD HH:mm; partial dates are allowed.',
     )
   const blocks = blocksFromTokens(markdown.parse(content, {}), { index: 0 })
-  if (blocks.length === 0)
-    throw new Error('A doodle story must contain Markdown.')
+  if (blocks.length === 0 && !(allowDateOnly && data.date))
+    throw new Error('A story must contain Markdown.')
   return {
     ...(data.date
       ? { date: data.date, timestamp: timestampForDate(data.date) }

@@ -1,6 +1,9 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { watch } from 'node:fs'
-import { parseMarkdownStory } from './lib/markdown-content.mjs'
+import {
+  parseDoodleSource,
+  parseMarkdownStory,
+} from './lib/markdown-content.mjs'
 
 const directory = new URL('../src/content/doodles/', import.meta.url)
 const destination = new URL(
@@ -34,12 +37,13 @@ async function generate() {
   const stories = {}
   for (const name of (await readdir(directory)).sort()) {
     if (!name.endsWith('.md')) continue
-    if (!/^\d{2}\.md$/.test(name))
-      throw new Error(`Invalid doodle content filename: ${name}`)
     try {
-      stories[name.slice(0, -3)] = parseMarkdownStory(
+      const { id, story } = parseDoodleSource(
+        name,
         await readFile(new URL(name, directory), 'utf8'),
       )
+      if (stories[id]) throw new Error(`Duplicate drawing ID ${id}`)
+      stories[id] = story
     } catch (error) {
       throw new Error(`${name}: ${error.message}`, { cause: error })
     }

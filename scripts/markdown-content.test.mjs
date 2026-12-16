@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { doodleStories } from '../src/content/generated/doodle-stories.ts'
 import { aboutStory } from '../src/content/generated/about.ts'
 import { doodles } from '../src/content/doodles.ts'
-import { parseMarkdownStory } from './lib/markdown-content.mjs'
+import {
+  parseDoodleSource,
+  parseMarkdownStory,
+} from './lib/markdown-content.mjs'
 
 describe('doodle Markdown content', () => {
   it('keeps the generated About content in sync with its editable Markdown', () => {
@@ -104,20 +107,39 @@ describe('doodle Markdown content', () => {
     ).toThrow('valid range')
   })
 
+  it('accepts a date without prose and checks the paired filename', () => {
+    const source = "---\nid: '03'\ndate: '2018/03/29 22:50'\n---\n"
+    expect(parseDoodleSource('20180329225000.md', source)).toEqual({
+      id: '03',
+      story: {
+        date: '2018/03/29 22:50',
+        timestamp: '20180329225000',
+        blocks: [],
+      },
+    })
+    expect(() => parseDoodleSource('doodle-03.md', source)).toThrow(
+      'Expected filename',
+    )
+    expect(() =>
+      parseDoodleSource('doodle-03.md', "---\nid: '03'\n---\n"),
+    ).toThrow('must contain Markdown')
+  })
+
   it('keeps generated stories in sync with the editable files and stable drawing IDs', () => {
     const directory = new URL('../src/content/doodles/', import.meta.url)
-    const sources = readdirSync(directory)
-      .filter((name) => name.endsWith('.md'))
-      .sort()
-    expect(Object.keys(doodleStories).sort()).toEqual(
-      sources.map((name) => name.slice(0, -3)),
+    const sources = readdirSync(directory).filter((name) =>
+      name.endsWith('.md'),
     )
+    expect(Object.keys(doodleStories)).toHaveLength(sources.length)
     for (const name of sources) {
-      const id = name.slice(0, -3)
-      expect(doodles.some((doodle) => doodle.id === id)).toBe(true)
-      expect(doodleStories[id]).toEqual(
-        parseMarkdownStory(readFileSync(new URL(name, directory), 'utf8')),
+      const { id, story } = parseDoodleSource(
+        name,
+        readFileSync(new URL(name, directory), 'utf8'),
       )
+      expect(doodles.find((doodle) => doodle.id === id)?.src).toBe(
+        `/images/doodles/${name.slice(0, -3)}.png`,
+      )
+      expect(doodleStories[id]).toEqual(story)
     }
   })
 })

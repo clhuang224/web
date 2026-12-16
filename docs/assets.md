@@ -2,9 +2,9 @@
 
 ## Provenance And Preservation
 
-The fourteen raster illustrations are original doodles by the maintainer, previously used as Facebook covers during 2016–2023. Each supplied image is 851 × 315 pixels. Dates and original writing are supplied for IDs 01, 02, 04, 10, and 13; the remaining individual dates and official artwork titles are unassigned.
+The fourteen raster illustrations are original doodles by the maintainer, previously used as Facebook covers during 2016–2023. Each supplied image is 851 × 315 pixels. Ten drawings have dates. IDs 03, 05, and 11 have dates only. IDs 06–09 are undated.
 
-Dated filenames use `YYYYMMddHHmmss` with unavailable components filled with zeroes; the five supplied times have minute precision, so their seconds are `00`. Undated files are named by ID, such as `doodle-03.png`. The project does not title or describe the doodles; only the maintainer's Markdown writing is published with them. These filename tokens do not assert a timezone or precision beyond the supplied date. Two-digit IDs preserve export order independently of filenames and do not assert chronological order. They remain the drawing IDs in page URLs such as `/drawing/04`, so renumbering a drawing changes its public URL. The original image bytes, dimensions, colors, and SVG contents have been preserved.
+Dated filenames use `YYYYMMddHHmmss` with unavailable components filled with zeroes. The ten supplied times have minute precision, so their seconds are `00`. Undated files are named by ID, such as `doodle-06.png`. The project does not title or describe the doodles; only the maintainer's Markdown writing is published with them. These filename tokens do not assert a timezone or precision beyond the supplied date. Two-digit IDs preserve export order independently of filenames and do not assert chronological order. They remain the drawing IDs in page URLs such as `/drawing/04`, so renumbering a drawing changes its public URL. The original image bytes, dimensions, colors, and SVG contents have been preserved.
 
 ## Doodles
 
@@ -12,24 +12,24 @@ Dated filenames use `YYYYMMddHHmmss` with unavailable components filled with zer
 | --- | ----------------------------------------------------------------- | ---------------------------- |
 | 01  | [20210730230700.png](../public/images/doodles/20210730230700.png) | `Property 1=Default (1).png` |
 | 02  | [20180505211400.png](../public/images/doodles/20180505211400.png) | `Property 1=Variant2.png`    |
-| 03  | [doodle-03.png](../public/images/doodles/doodle-03.png)           | `Property 1=Variant3.png`    |
+| 03  | [20180329225000.png](../public/images/doodles/20180329225000.png) | `Property 1=Variant3.png`    |
 | 04  | [20170928200600.png](../public/images/doodles/20170928200600.png) | `Property 1=Variant4.png`    |
-| 05  | [doodle-05.png](../public/images/doodles/doodle-05.png)           | `Property 1=Variant5.png`    |
+| 05  | [20170825134300.png](../public/images/doodles/20170825134300.png) | `Property 1=Variant5.png`    |
 | 06  | [doodle-06.png](../public/images/doodles/doodle-06.png)           | `Property 1=Variant6.png`    |
 | 07  | [doodle-07.png](../public/images/doodles/doodle-07.png)           | `Property 1=Variant7.png`    |
 | 08  | [doodle-08.png](../public/images/doodles/doodle-08.png)           | `Property 1=Variant8.png`    |
 | 09  | [doodle-09.png](../public/images/doodles/doodle-09.png)           | `Property 1=Variant9.png`    |
 | 10  | [20170907014100.png](../public/images/doodles/20170907014100.png) | `Property 1=Variant10.png`   |
-| 11  | [doodle-11.png](../public/images/doodles/doodle-11.png)           | `Property 1=Variant11.png`   |
-| 12  | [doodle-12.png](../public/images/doodles/doodle-12.png)           | `Property 1=Variant12.png`   |
+| 11  | [20180415234700.png](../public/images/doodles/20180415234700.png) | `Property 1=Variant11.png`   |
+| 12  | [20180719204700.png](../public/images/doodles/20180719204700.png) | `Property 1=Variant12.png`   |
 | 13  | [20210213134400.png](../public/images/doodles/20210213134400.png) | `Property 1=Variant13.png`   |
-| 14  | [doodle-14.png](../public/images/doodles/doodle-14.png)           | `Property 1=Variant14.png`   |
+| 14  | [20170824235500.png](../public/images/doodles/20170824235500.png) | `Property 1=Variant14.png`   |
 
 Each doodle also has a derived 24-pixel-wide PNG placeholder, generated into `src/content/generated/doodle-placeholders.ts` by `pnpm run generate:placeholders`. Regenerate it whenever a doodle is added, renamed, or replaced.
 
-The confirmed displayed dates are `2021/07/30 23:07` for ID 01, `2018/05/05 21:14` for ID 02, `2017/09/28 20:06` for ID 04, `2017/09/07 01:41` for ID 10, and `2021/02/13 13:44` for ID 13. ID 02 was renamed from `doodle-02.png`; ID 04 was renamed from `doodle-04.png`; ID 10 was renamed from `doodle-10.png`. Story text retains its original language and wording in every interface locale; ID 02's supplied note is English.
+Each Markdown file in `src/content/doodles/` shares its basename with the corresponding PNG. The quoted `id` preserves the public URL when a date is added or corrected. For example, `20180329225000.md` records `id: '03'` and `date: '2018/03/29 22:50'`. A date alone is sufficient. Original writing retains its language and wording in every locale.
 
-Edit original writing in `src/content/doodles/<ID>.md`. The optional quoted `date` frontmatter produces the timestamp filename token; no date means the ID filename remains in use. `pnpm run generate:content` parses these sources into `src/content/generated/doodle-stories.ts` for Lynx rendering. Generated modules live in `src/content/generated/` and are never edited by hand. Development watches the Markdown files, and the production build regenerates their data before compiling the application.
+When adding a date, rename both files and regenerate placeholders. For undated writing, use `doodle-<ID>.md` and omit the date. `pnpm run generate:content` parses these sources into `src/content/generated/doodle-stories.ts` for Lynx rendering. Generated modules live in `src/content/generated/` and are never edited by hand. Development watches the Markdown files, and the production build regenerates their data before compiling the application.
 
 ## Brand And UI Assets
 
@@ -45,7 +45,7 @@ The homepage carousel displays and advances two doodles on desktop, giving seven
 
 The current runtime manifest in `src/content/doodles.ts` follows catalog order: 01–02, 03–04, 05–06, 07–08, 09–10, 11–12, and 13–14 on desktop. The order after the opening pair can still change editorially without changing stable catalog identifiers.
 
-Mobile uses the same artwork ordering with one complete drawing at a time. Presentation preserves source proportions; it does not crop or modify the original image files. All fourteen images have localized descriptions in the runtime manifest.
+Mobile uses the same artwork ordering with one complete drawing at a time. Presentation preserves source proportions; it does not crop or modify the original image files. Accessibility labels combine the localized drawing label with the stable ID.
 
 ## Interface Icons
 

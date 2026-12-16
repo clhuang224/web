@@ -46,7 +46,7 @@ describe('published content resources', () => {
     }
   })
 
-  it('covers the actual fourteen original drawings with translated descriptions', () => {
+  it('covers the actual fourteen original drawings with stable IDs', () => {
     const directory = new URL('images/doodles/', publicRoot)
     const files = readdirSync(directory)
       .filter((name) => name.endsWith('.png'))
@@ -73,7 +73,8 @@ describe('published content resources', () => {
           `${doodle.story.timestamp}.png`,
         )
       }
-      if (doodle.story) expect(doodle.story.blocks.length).toBeGreaterThan(0)
+      if (doodle.story && !doodle.story.date)
+        expect(doodle.story.blocks.length).toBeGreaterThan(0)
     }
   })
 

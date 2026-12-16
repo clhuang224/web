@@ -43,11 +43,16 @@ function step(direction: 1 | -1) {
         <text v-if="doodle.story.date" class="drawing-date">{{
           doodle.story.date
         }}</text>
-        <text v-if="state.locale !== 'zh-TW'" class="article-language">{{
-          text.originalText
-        }}</text>
+        <text
+          v-if="doodle.story.blocks.length && state.locale !== 'zh-TW'"
+          class="article-language"
+          >{{ text.originalText }}</text
+        >
       </view>
-      <MarkdownBody :blocks="doodle.story.blocks" />
+      <MarkdownBody
+        v-if="doodle.story.blocks.length"
+        :blocks="doodle.story.blocks"
+      />
     </view>
     <view class="drawing-pager">
       <view
