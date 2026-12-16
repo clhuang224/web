@@ -44,7 +44,9 @@
 
 About 的原文同樣直接編輯 `src/content/about.md`。
 
-`pnpm run generate:content` 將這些檔案解析為型別化區塊，再由 Lynx 元件渲染；`dev` 會監看 Markdown，`build` 會先產生內容。不要直接修改 `src/content/generated/` 裡產生的檔案。
+剛把專案抓下來時，你會發現少了 `src/content/generated/`。試著執行 `pnpm run generate`，就會看到兩份從 Markdown 產生的 TypeScript 檔案，以及一份塗鴉縮圖資料。這些檔案都能在本機重建，所以 Git 只需要追蹤原文和原圖。
+
+`dev`、`build`、`check` 都會自動執行這一步。開發時修改 Markdown，監看程式會重新產生內容，再交給 Lynx 元件顯示。
 
 有時間資訊的圖片檔名使用 `YYYYMMddHHmmss.png`，缺少的部分補零；例如只知道到分鐘，最後兩位秒數就是 `00`。清單會依產生的時間字串取得圖片，所以補日期時也要將對應的原檔改名並更新素材目錄，再執行 `pnpm run generate:placeholders` 產生對應縮圖。完全沒有日期時保留舊檔名，`/drawing/01` 這類穩定 ID 也維持不變。
 

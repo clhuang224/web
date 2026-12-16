@@ -37,7 +37,7 @@ GitHub 回應裡的欄位很多，這裡只留下畫面會用的四個。`langua
 
 ## 快照怎麼產生？
 
-`pnpm run generate:repositories` 對每個 repository 呼叫一次公開 API，把通過檢查的摘要寫進 `src/content/generated/repositories.ts`。`pnpm run build` 會先跑這一步，所以每次部署都會更新資料。
+`pnpm run generate:repositories` 對每個 repository 呼叫一次公開 API，把通過檢查的摘要寫進 `src/content/snapshots/repositories.ts`。`pnpm run build` 會先跑這一步，所以每次部署都會更新資料。
 
 有設定 `GITHUB_TOKEN` 環境變數時，腳本會帶上它，避開未驗證請求的次數限制；token 只存在建置環境，不會進入網站。
 

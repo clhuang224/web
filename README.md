@@ -54,6 +54,8 @@ The preview serves `dist/` at [localhost:4173](http://localhost:4173), including
 
 Edit original writing in [About Markdown](src/content/about.md) and per-drawing files such as [drawing 01](src/content/doodles/01.md). These sources retain their original wording in every locale and have an optional quoted `date` frontmatter field. Development and production builds regenerate their typed content; `pnpm run generate:content` also runs that step directly. See the [content maintenance guide](docs/guide/zh-TW/maintaining-content.md) for supported Markdown and date-based image names.
 
+`pnpm run generate` rebuilds typed Markdown content and doodle placeholders offline. The output in `src/content/generated/` is ignored by Git. Development, builds, type checks, and tests run this step automatically. The tracked [GitHub snapshot](src/content/snapshots/repositories.ts) keeps project details available offline. Builds refresh it when GitHub is reachable.
+
 ## Checks
 
 ```bash

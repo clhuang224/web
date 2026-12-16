@@ -6,7 +6,7 @@ const { projects } = await jiti.import('../src/content/projects.ts')
 const { parseRepository, repositoryFromSource } = await jiti.import(
   '../src/domain/repository.ts',
 )
-const target = 'src/content/generated/repositories.ts'
+const target = 'src/content/snapshots/repositories.ts'
 
 async function previous() {
   try {

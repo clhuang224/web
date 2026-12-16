@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { watch } from 'node:fs'
 import { parseMarkdownStory } from './lib/markdown-content.mjs'
 
@@ -30,6 +30,7 @@ async function writeModule(target, declaration) {
 }
 
 async function generate() {
+  await mkdir(new URL('.', destination), { recursive: true })
   const stories = {}
   for (const name of (await readdir(directory)).sort()) {
     if (!name.endsWith('.md')) continue

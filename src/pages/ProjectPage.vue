@@ -5,7 +5,7 @@ import { useSite } from '../app/context'
 import SectionTitle from '../components/SectionTitle.vue'
 import TagList from '../components/TagList.vue'
 import { copy } from '../content/copy'
-import { repositories } from '../content/generated/repositories'
+import { repositories } from '../content/snapshots/repositories'
 import { projects } from '../content/projects'
 import { repositoryFromSource } from '../domain/repository'
 

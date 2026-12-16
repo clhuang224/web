@@ -4,6 +4,7 @@ dist/
 .lynx/
 coverage/
 src/styles/uno.css
+src/content/generated/
 *.tsbuildinfo
 .DS_Store
 docs/.vitepress/cache

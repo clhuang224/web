@@ -14,6 +14,7 @@ export default tseslint.config(
       'node_modules/**',
       'work/**',
       'src/styles/uno.css',
+      'src/content/generated/**',
       'src/assets/**',
       'src/App.css',
     ],

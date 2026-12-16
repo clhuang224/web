@@ -10,6 +10,8 @@ The site is a frontend-only VueLynx application with a browser host. Home, Portf
 src/
   domain/       Shared types and pure navigation, carousel, and repository rules
   content/      Localized interface copy, projects, doodles, route catalog, articles
+  content/generated/  Ignored Markdown modules and doodle placeholders
+  content/snapshots/  Versioned GitHub data for offline use
   platform/     VueLynx adapter for the SiteHost native-module bridge
   app/          Shared site context and memory router
   components/   Carousel, cards, section titles, buttons, tags, platform links
@@ -79,7 +81,7 @@ Interface copy lives in `src/content/copy.ts`; project summaries have all three 
 
 Technology tag colors are mapped in `src/content/tags.ts`. `TagList` resolves each label through `tagColor()` and uses the fallback color for unmapped names, so color assignment remains consistent across cards.
 
-Project pages show the localized summary, tags, and links to the live site and source. When a project's source is a GitHub repository listed in `src/content/projects.ts`, the page shows its main language, star count, and last push date from `src/content/generated/repositories.ts`. `pnpm run generate:repositories` writes that snapshot during each build, using `GITHUB_TOKEN` when present, and validates responses with `src/domain/repository.ts`. A repository that cannot be fetched keeps its previous snapshot entry, and one that was never fetched leaves the facts hidden. Visitors never call the GitHub API, so rate limits and network failures cannot affect a page.
+Project pages show the localized summary, tags, and links to the live site and source. When a project's source is a GitHub repository listed in `src/content/projects.ts`, the page shows its main language, star count, and last push date from `src/content/snapshots/repositories.ts`. `pnpm run generate:repositories` writes that snapshot during each build, using `GITHUB_TOKEN` when present, and validates responses with `src/domain/repository.ts`. A repository that cannot be fetched keeps its previous snapshot entry, and one that was never fetched leaves the facts hidden. Visitors never call the GitHub API, so rate limits and network failures cannot affect a page.
 
 The Drawings page uses a viewport-sized Lynx `list`: two-column waterfall on desktop and single-column on compact screens. Its keyed `list-item` children contain image-only links with localized accessibility labels. The application places this page outside its general `scroll-view` so the gallery owns scrolling. All current originals share one aspect ratio, so the waterfall columns are even. Each drawing page shows the full image and wrapping previous/next navigation, without an artwork title or visible generated caption. Assistive labels use the localized drawing label and ID. Original writing lives in `src/content/doodles/<ID>.md`, with optional quoted date frontmatter. `generate-content.mjs` uses gray-matter and markdown-it at build time to generate typed `story` blocks; `MarkdownBody` and `MarkdownInline` render the supported blocks through Lynx elements and the existing external-link bridge. Development watches the source files. Story data retains its original wording across locales, with an original-text label in English and Japanese interfaces. Date-based filenames for IDs 01, 02, 04, 10, and 13 do not change their route IDs or carousel order. Selecting a carousel image opens that drawing's page.
 
