@@ -67,8 +67,8 @@ The main visual is a responsive carousel: **desktop displays two doodles and adv
 
 - The supplied collection contains 14 drawings, originally used as Facebook covers during 2016–2023.
 - Each image is 851 × 315 pixels. Ten drawings have dates and seven also have original notes.
-- The first pair is the kiwi-group drawing followed by the big-eyes drawing.
-- Fourteen drawings allow seven desktop pairs or fourteen mobile slides. The order after the opening desktop pair remains to be decided; export order is provisional.
+- The carousel, gallery, and detail navigation use descending date order. Undated drawings follow in ascending ID order.
+- Fourteen drawings allow seven desktop pairs or fourteen mobile slides.
 - Asset descriptions and file references belong in [the asset catalog](./assets.md).
 
 The implemented carousel advances every six seconds and supports previous/next and pause/resume. It wraps through the collection, displays one complete image at widths up to 767 pixels, and displays two above that width. Manual advancement restarts the timer. Reduced-motion preferences stop automatic advancement. The timing and breakpoint are implementation defaults that can be refined through layout and interaction checks.
@@ -144,7 +144,7 @@ Implemented structure and data flow belong in [the architecture document](archit
 
 - Which additional projects should appear in the full portfolio?
 - Should blog content and publishing eventually migrate into this project, or continue to use independent hosting?
-- Should the export order after the opening carousel pair change, and do the six-second interval and 767-pixel breakpoint need adjustment after browser review?
+- Do the six-second interval and 767-pixel breakpoint need adjustment after browser review?
 - Which color values and typography adjustments preserve the original identity with sufficient readability?
 - What editorial translation and review workflow should accompany new About and article content?
 - What remaining Web accessibility and browser compatibility gaps require host adaptations?

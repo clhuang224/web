@@ -15,4 +15,9 @@ export const doodles: Doodle[] = Array.from(
       story,
     }
   },
-)
+).sort((a, b) => {
+  const left = a.story?.timestamp ?? ''
+  const right = b.story?.timestamp ?? ''
+  if (left === right) return a.number - b.number
+  return left > right ? -1 : 1
+})

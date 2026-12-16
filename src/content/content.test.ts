@@ -46,6 +46,15 @@ describe('published content resources', () => {
     }
   })
 
+  it('orders drawings newest first, with undated drawings last in ID order', () => {
+    const dates = doodles.map(({ story }) => story?.timestamp ?? '')
+    expect(dates).toEqual([...dates].sort().reverse())
+    const undated = doodles
+      .filter(({ story }) => !story?.timestamp)
+      .map(({ id }) => id)
+    expect(undated).toEqual([...undated].sort())
+  })
+
   it('covers the actual fourteen original drawings with stable IDs', () => {
     const directory = new URL('images/doodles/', publicRoot)
     const files = readdirSync(directory)
@@ -58,7 +67,7 @@ describe('published content resources', () => {
     expect(Object.keys(doodlePlaceholders).sort()).toEqual(
       doodles.map((doodle) => doodle.src).sort(),
     )
-    expect(doodles.map((doodle) => doodle.id)).toEqual(
+    expect(doodles.map((doodle) => doodle.id).sort()).toEqual(
       Array.from({ length: 14 }, (_, index) =>
         String(index + 1).padStart(2, '0'),
       ),

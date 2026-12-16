@@ -43,7 +43,7 @@ When adding a date, rename both files and regenerate placeholders. For undated w
 
 The homepage carousel displays and advances two doodles on desktop, giving seven pairs. At widths up to 767 pixels it displays and advances one doodle, giving fourteen slides. The original desktop design presents 01 and 02 together as the opening pair.
 
-The current runtime manifest in `src/content/doodles.ts` follows catalog order: 01–02, 03–04, 05–06, 07–08, 09–10, 11–12, and 13–14 on desktop. The order after the opening pair can still change editorially without changing stable catalog identifiers.
+The carousel, gallery, and previous/next links share the order in `src/content/doodles.ts`. Dated drawings appear newest first, followed by undated drawings in ascending ID order. The current desktop pairs are 01–13, 12–02, 11–03, 04–10, 05–14, 06–07, and 08–09.
 
 Mobile uses the same artwork ordering with one complete drawing at a time. Presentation preserves source proportions; it does not crop or modify the original image files. Accessibility labels combine the localized drawing label with the stable ID.
 
