@@ -2,6 +2,8 @@ import type { Localized } from '../domain/site'
 
 interface SiteCopy {
   home: string
+  playground: string
+  allLevels: string
   portfolio: string
   about: string
   guide: string
@@ -48,6 +50,8 @@ interface SiteCopy {
 export const copy = {
   'zh-TW': {
     home: '首頁',
+    playground: '遊樂場',
+    allLevels: '全部',
     portfolio: '作品',
     about: '關於',
     guide: '幕後',
@@ -92,6 +96,8 @@ export const copy = {
   },
   en: {
     home: 'Home',
+    playground: 'Playground',
+    allLevels: 'All',
     portfolio: 'Portfolio',
     about: 'About',
     guide: 'Behind the scenes',
@@ -139,6 +145,8 @@ export const copy = {
   },
   ja: {
     home: 'ホーム',
+    playground: '遊園地',
+    allLevels: 'すべて',
     portfolio: '作品',
     about: '紹介',
     guide: '舞台裏',

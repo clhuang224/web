@@ -10,6 +10,10 @@ const destination = new URL(
   '../src/content/generated/doodle-stories.ts',
   import.meta.url,
 )
+const playgroundDirectory = new URL(
+  '../src/content/playground/',
+  import.meta.url,
+)
 const aboutSource = new URL('../src/content/about.md', import.meta.url)
 const aboutDestination = new URL(
   '../src/content/generated/about.ts',
@@ -48,6 +52,15 @@ async function generate() {
       throw new Error(`${name}: ${error.message}`, { cause: error })
     }
   }
+  const intros = {}
+  for (const locale of ['zh-TW', 'en', 'ja']) {
+    const file = new URL(locale + '.md', playgroundDirectory)
+    intros[locale] = parseMarkdownStory(await readFile(file, 'utf8'))
+  }
+  await writeModule(
+    new URL('../src/content/generated/playground-intro.ts', import.meta.url),
+    `export const playgroundIntro: import('../../domain/site').Localized<MarkdownStory> = ${JSON.stringify(intros)}`,
+  )
   const about = parseMarkdownStory(await readFile(aboutSource, 'utf8'))
   await writeModule(
     destination,
@@ -70,6 +83,7 @@ if (process.argv.includes('--watch')) {
       .then(generate)
       .catch((error) => console.error(error.message))
   }
+  watch(playgroundDirectory, regenerate)
   watch(directory, regenerate)
   watch(new URL('../src/content/', import.meta.url), (_, name) => {
     if (name === 'about.md') regenerate()

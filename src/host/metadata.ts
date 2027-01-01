@@ -1,3 +1,4 @@
+import problems from '../content/generated/problems.json'
 import { articleAt } from '../content/articles'
 import { copy } from '../content/copy'
 import { guideChapters } from '../content/guide'
@@ -6,6 +7,8 @@ import type { HostState } from '../domain/site'
 
 export function pageTitle(state: HostState): string {
   const text = copy[state.locale]
+  if (state.page === 'problem')
+    return problems.find((p) => p.id === state.id)?.title ?? text.playground
   if (state.page === 'project')
     return (
       projects.find((project) => project.id === state.id)?.title ??

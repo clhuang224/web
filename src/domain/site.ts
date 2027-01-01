@@ -5,13 +5,20 @@ export type Locale = (typeof locales)[number]
 export const listPages = [
   'home',
   'portfolio',
+  'playground',
   'drawings',
   'about',
   'guide',
   'blog',
 ] as const
 export type ListPage = (typeof listPages)[number]
-export const detailPages = ['project', 'drawing', 'chapter', 'post'] as const
+export const detailPages = [
+  'project',
+  'drawing',
+  'chapter',
+  'post',
+  'problem',
+] as const
 export type DetailPage = (typeof detailPages)[number]
 export const pages = [...listPages, ...detailPages] as const
 export type Page = ListPage | DetailPage
@@ -20,6 +27,8 @@ const sections: Record<Page, ListPage> = {
   home: 'home',
   portfolio: 'portfolio',
   project: 'portfolio',
+  playground: 'playground',
+  problem: 'playground',
   drawings: 'drawings',
   drawing: 'drawings',
   about: 'about',

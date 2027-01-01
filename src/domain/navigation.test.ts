@@ -10,6 +10,7 @@ import { detailPages, listPages, locales, pages, sectionOf } from './site'
 
 const catalog: RouteCatalog = {
   project: ['queener'],
+  problem: ['0001'],
   drawing: ['01', '14'],
   chapter: ['carousel'],
   post: ['2026/02/03/20260203-daily-note'],
@@ -36,6 +37,8 @@ describe('localized locations', () => {
     ['/portfolio', 'zh-TW', 'portfolio', null],
     ['/en/about/', 'en', 'about', null],
     ['/ja', 'ja', 'home', null],
+    ['/playground', 'zh-TW', 'playground', null],
+    ['/ja/playground/0001', 'ja', 'problem', '0001'],
     ['/drawings', 'zh-TW', 'drawings', null],
     ['/en/portfolio/queener', 'en', 'project', 'queener'],
     ['/ja/drawing/14', 'ja', 'drawing', '14'],
@@ -66,6 +69,7 @@ describe('localized locations', () => {
     '/en/unknown',
     '/portfolio/missing',
     '/portfolio/queener/extra',
+    '/playground/9999',
     '/drawing/15',
     '/drawing',
     '/drawings/01',
@@ -153,6 +157,7 @@ describe('page sections', () => {
       'drawings',
       'guide',
       'blog',
+      'playground',
     ])
   })
 })
