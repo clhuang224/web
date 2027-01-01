@@ -13,7 +13,8 @@ async function* textFiles(directory) {
     if (skipped.has(entry.name)) continue
     const path = join(directory, entry.name)
     if (entry.isDirectory()) yield* textFiles(path)
-    else if (extensions.test(entry.name)) yield path
+    else if (extensions.test(entry.name) || entry.name === 'playground.json')
+      yield path
   }
 }
 

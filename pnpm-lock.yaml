@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  monaco-editor>dompurify: ^3.5.1
   '@lynx-js/web-core': 0.26.8
   '@lynx-js/css-extract-webpack-plugin': 0.7.0
   '@rsdoctor/rspack-plugin': 1.5.16
@@ -27,7 +28,7 @@ importers:
         version: 3.5.45(typescript@5.9.3)
       vue-lynx:
         specifier: 0.5.1
-        version: 0.5.1(@lynx-js/lynx-core@0.1.4)(@rsbuild/core@1.7.3)(@rsbuild/plugin-vue@1.2.9(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@5.9.3)))(@types/react@18.3.31)(tslib@2.9.1)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+        version: 0.5.1(@lynx-js/lynx-core@0.1.4)(@rsbuild/core@1.7.3)(@rsbuild/plugin-vue@1.2.9(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@5.9.3)))(@types/react@18.3.31)(tslib@2.9.1)(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       vue-router:
         specifier: ^4.6.5
         version: 4.6.5(vue@3.5.45(typescript@5.9.3))
@@ -35,12 +36,18 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.15.0(jiti@2.7.0))
+      '@fontsource/fira-code':
+        specifier: 6.0.1
+        version: 6.0.1
       '@iconify-json/ri':
         specifier: ^1.2.8
         version: 1.2.10
+      '@jitl/quickjs-singlefile-browser-release-sync':
+        specifier: ^0.32.0
+        version: 0.32.0
       '@lynx-js/rspeedy':
         specifier: 0.13.5
-        version: 0.13.5(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(lightningcss@1.33.0)(typescript@5.9.3)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+        version: 0.13.5(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(esbuild@0.25.12)(lightningcss@1.33.0)(typescript@5.9.3)(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       '@rsbuild/core':
         specifier: 1.7.3
         version: 1.7.3
@@ -53,6 +60,9 @@ importers:
       '@unocss/cli':
         specifier: ^66.5.0
         version: 66.13.0
+      esbuild:
+        specifier: 0.25.12
+        version: 0.25.12
       eslint:
         specifier: ^10.15.0
         version: 10.15.0(jiti@2.7.0)
@@ -77,9 +87,15 @@ importers:
       markdown-it:
         specifier: ^15.0.3
         version: 15.0.3
+      monaco-editor:
+        specifier: 0.55.1
+        version: 0.55.1
       prettier:
         specifier: ^3.6.2
         version: 3.10.1
+      quickjs-emscripten-core:
+        specifier: ^0.32.0
+        version: 0.32.0
       sharp:
         specifier: 0.35.5
         version: 0.35.5(@types/node@24.19.2)
@@ -94,13 +110,13 @@ importers:
         version: 8.73.0(eslint@10.15.0(jiti@2.7.0))(typescript@5.9.3)
       unocss:
         specifier: ^66.5.0
-        version: 66.13.0(@oxc-project/types@0.156.0)(cac@7.1.0)(rolldown@1.2.19)(rollup@4.68.6)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4))
+        version: 66.13.0(@oxc-project/types@0.156.0)(cac@7.1.0)(rolldown@1.2.19)(rollup@4.68.6)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4))
       vitepress:
         specifier: 1.6.4
         version: 1.6.4(@algolia/client-search@5.65.0)(@types/node@24.19.2)(@types/react@18.3.31)(axios@1.21.1)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.33)(search-insights@2.17.3)(terser@5.51.4)(typescript@5.9.3)
       vitest:
         specifier: ^4.0.0
-        version: 4.1.12(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4))
+        version: 4.1.12(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4))
       vue-eslint-parser:
         specifier: ^10.2.0
         version: 10.4.2(eslint@10.15.0(jiti@2.7.0))
@@ -455,6 +471,9 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
+  '@fontsource/fira-code@6.0.1':
+    resolution: {integrity: sha512-YGLQR391SziXXa30RL0/MlJl/WvpPjmJcaJzYl+OIVJeKfmO4hMkMjcbVUUNJ47SvdE4KD3ed3+uZesQhr1XAg==}
+
   '@hongzhiyuan/preact@10.28.0-fc4af453':
     resolution: {integrity: sha512-TrM2g079OZN1poroDnU2kQd1gNUB1DMfVoKyz23AE3hZvl9ypRgG2MdgxAJtwT5u3BmYvI4Z0EbdpJTdf428IQ==}
 
@@ -662,6 +681,12 @@ packages:
   '@jest/types@29.6.3':
     resolution: {integrity: sha512-u3UPsIilWKOM3F9CXtrG8LEJmNxwoCQC/XVj4IKYXvvpx7QIi/Kg1LI5uDmDpKlac62NUtX7eLjRh+jVZcLOzw==}
     engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
+
+  '@jitl/quickjs-ffi-types@0.32.0':
+    resolution: {integrity: sha512-v9T+GQpmk43VDJ7d72sf0Nexhk+ArvtUihW27dy7lqAl0zBObFKtSBBIm5RBjwIhE8VwsPPm9PNuvPvNqLWUEg==}
+
+  '@jitl/quickjs-singlefile-browser-release-sync@0.32.0':
+    resolution: {integrity: sha512-Hfdl7rh8dzxNWFRiYAYNbhn0RMF1/tO6SMH2mUW0aTibqwaAtqPRbi4WkwaIDlhNz8Z4dksJi1Zjl1R54Jsc/Q==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2938,6 +2963,11 @@ packages:
     resolution: {integrity: sha512-+Az7Ojz3iRGu8KYMvJ6xVhvrxP3eE+vEtJX75Ow88XBpcQNV/0lGX5ZynIIBftREo4DC2jsveAMDaeltmm8QvQ==}
     hasBin: true
 
+  marked@14.0.0:
+    resolution: {integrity: sha512-uIj4+faQ+MgHgwUW1l2PsPglZLOLOT1uErt06dAPtx2kjteLAkbsd/0FiYg/MGS+i7ZKLb7w2WClxHkzOOuryQ==}
+    engines: {node: '>= 18'}
+    hasBin: true
+
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
@@ -3054,6 +3084,9 @@ packages:
 
   mitt@3.0.1:
     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
+
+  monaco-editor@0.55.1:
+    resolution: {integrity: sha512-jz4x+TJNFHwHtwuV9vA9rMujcZRb0CEilTEwG2rRSpe/A7Jdkuj8xPKttCgOh+v/lkHy7HsZ64oj+q3xoAFl9A==}
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
@@ -3402,6 +3435,9 @@ packages:
 
   quansync@1.0.0:
     resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
+
+  quickjs-emscripten-core@0.32.0:
+    resolution: {integrity: sha512-QFnPfjFey8EqknSrSxe1hZrf1/8z7/6s1QzGOmKo6++02r7QRRX7ZoyNaZh7JuVjWsVW87KnQrbZqnHkOAzUyg==}
 
   readdirp@5.1.1:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
@@ -4420,6 +4456,8 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
+  '@fontsource/fira-code@6.0.1': {}
+
   '@hongzhiyuan/preact@10.28.0-fc4af453': {}
 
   '@humanfs/core@0.19.2':
@@ -4575,6 +4613,12 @@ snapshots:
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
+  '@jitl/quickjs-ffi-types@0.32.0': {}
+
+  '@jitl/quickjs-singlefile-browser-release-sync@0.32.0':
+    dependencies:
+      '@jitl/quickjs-ffi-types': 0.32.0
+
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -4615,10 +4659,10 @@ snapshots:
     dependencies:
       '@lynx-js/webpack-runtime-globals': 0.0.6
 
-  '@lynx-js/css-extract-webpack-plugin@0.7.0(@lynx-js/template-webpack-plugin@0.10.9(@lynx-js/lynx-core@0.1.4)(tslib@2.9.1))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@lynx-js/css-extract-webpack-plugin@0.7.0(@lynx-js/template-webpack-plugin@0.10.9(@lynx-js/lynx-core@0.1.4)(tslib@2.9.1))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
       '@lynx-js/template-webpack-plugin': 0.10.9(@lynx-js/lynx-core@0.1.4)(tslib@2.9.1)
-      mini-css-extract-plugin: 2.10.2(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      mini-css-extract-plugin: 2.10.2(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
     transitivePeerDependencies:
       - webpack
 
@@ -4638,7 +4682,7 @@ snapshots:
       '@types/react': 18.3.31
       preact: '@hongzhiyuan/preact@10.28.0-fc4af453'
 
-  '@lynx-js/rspeedy@0.13.5(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(lightningcss@1.33.0)(typescript@5.9.3)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@lynx-js/rspeedy@0.13.5(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(esbuild@0.25.12)(lightningcss@1.33.0)(typescript@5.9.3)(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
       '@lynx-js/cache-events-webpack-plugin': 0.0.2
       '@lynx-js/chunk-loading-webpack-plugin': 0.3.4
@@ -4646,8 +4690,8 @@ snapshots:
       '@lynx-js/webpack-dev-transport': 0.2.0
       '@lynx-js/websocket': 0.0.4
       '@rsbuild/core': 1.7.3
-      '@rsbuild/plugin-css-minimizer': 1.1.1(@rsbuild/core@1.7.3)(lightningcss@1.33.0)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/rspack-plugin': 1.5.16(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsbuild/plugin-css-minimizer': 1.1.1(@rsbuild/core@1.7.3)(esbuild@0.25.12)(lightningcss@1.33.0)(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/rspack-plugin': 1.5.16(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -4967,9 +5011,9 @@ snapshots:
     optionalDependencies:
       '@rsbuild/core': 1.7.3
 
-  '@rsbuild/plugin-css-minimizer@1.1.1(@rsbuild/core@1.7.3)(lightningcss@1.33.0)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@rsbuild/plugin-css-minimizer@1.1.1(@rsbuild/core@1.7.3)(esbuild@0.25.12)(lightningcss@1.33.0)(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
-      css-minimizer-webpack-plugin: 7.0.2(lightningcss@1.33.0)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      css-minimizer-webpack-plugin: 7.0.2(esbuild@0.25.12)(lightningcss@1.33.0)(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       reduce-configs: 1.1.2
     optionalDependencies:
       '@rsbuild/core': 1.7.3
@@ -4994,13 +5038,13 @@ snapshots:
 
   '@rsdoctor/client@1.5.16': {}
 
-  '@rsdoctor/core@1.5.16(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@rsdoctor/core@1.5.16(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
       '@rsbuild/plugin-check-syntax': 1.6.1(@rsbuild/core@1.7.3)
-      '@rsdoctor/graph': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/sdk': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/utils': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/graph': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/sdk': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/utils': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       '@rspack/resolver': 0.2.8(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)
       browserslist-load-config: 1.0.4
       es-toolkit: 1.53.2
@@ -5018,10 +5062,10 @@ snapshots:
       - utf-8-validate
       - webpack
 
-  '@rsdoctor/graph@1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@rsdoctor/graph@1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
-      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/utils': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/utils': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       es-toolkit: 1.53.2
       path-browserify: 1.0.1
       source-map: 0.7.6
@@ -5029,13 +5073,13 @@ snapshots:
       - '@rspack/core'
       - webpack
 
-  '@rsdoctor/rspack-plugin@1.5.16(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@rsdoctor/rspack-plugin@1.5.16(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
-      '@rsdoctor/core': 1.5.16(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/graph': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/sdk': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/utils': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/core': 1.5.16(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/graph': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/sdk': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/utils': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
     optionalDependencies:
       '@rspack/core': 1.7.12(@swc/helpers@0.5.24)
     transitivePeerDependencies:
@@ -5047,12 +5091,12 @@ snapshots:
       - utf-8-validate
       - webpack
 
-  '@rsdoctor/sdk@1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@rsdoctor/sdk@1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
       '@rsdoctor/client': 1.5.16
-      '@rsdoctor/graph': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      '@rsdoctor/utils': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/graph': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/utils': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       launch-editor: 2.14.2
       safer-buffer: 2.1.2
       socket.io: 4.8.1
@@ -5064,7 +5108,7 @@ snapshots:
       - utf-8-validate
       - webpack
 
-  '@rsdoctor/types@1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@rsdoctor/types@1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
       '@types/connect': 3.4.38
       '@types/estree': 1.0.5
@@ -5072,12 +5116,12 @@ snapshots:
       source-map: 0.7.6
     optionalDependencies:
       '@rspack/core': 1.7.12(@swc/helpers@0.5.24)
-      webpack: 5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
+      webpack: 5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
 
-  '@rsdoctor/utils@1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
+  '@rsdoctor/utils@1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))':
     dependencies:
       '@babel/code-frame': 7.26.2
-      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@rsdoctor/types': 1.5.16(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       '@types/estree': 1.0.5
       acorn: 8.19.0
       acorn-import-attributes: 1.9.5(acorn@8.19.0)
@@ -5481,7 +5525,7 @@ snapshots:
     dependencies:
       '@unocss/core': 66.13.0
 
-  '@unocss/inspector@66.13.0(cac@7.1.0)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4))':
+  '@unocss/inspector@66.13.0(cac@7.1.0)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4))':
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@unocss/autocomplete': 66.13.0
@@ -5494,7 +5538,7 @@ snapshots:
       tinyglobby: 0.2.17
       unplugin-utils: 0.3.2
     optionalDependencies:
-      vite: 8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4)
     transitivePeerDependencies:
       - '@devframes/agentic'
       - cac
@@ -5598,18 +5642,18 @@ snapshots:
     dependencies:
       '@unocss/core': 66.13.0
 
-  '@unocss/vite@66.13.0(cac@7.1.0)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4))':
+  '@unocss/vite@66.13.0(cac@7.1.0)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4))':
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@unocss/config': 66.13.0
       '@unocss/core': 66.13.0
-      '@unocss/inspector': 66.13.0(cac@7.1.0)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4))
+      '@unocss/inspector': 66.13.0(cac@7.1.0)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4))
       chokidar: 5.0.0
       magic-string: 1.4.5
       pathe: 2.0.3
       tinyglobby: 0.2.17
       unplugin-utils: 0.3.2
-      vite: 8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4)
     transitivePeerDependencies:
       - '@devframes/agentic'
       - cac
@@ -5630,13 +5674,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.0
 
-  '@vitest/mocker@4.1.12(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4))':
+  '@vitest/mocker@4.1.12(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -6132,16 +6176,17 @@ snapshots:
     dependencies:
       postcss: 8.5.33
 
-  css-minimizer-webpack-plugin@7.0.2(lightningcss@1.33.0)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
+  css-minimizer-webpack-plugin@7.0.2(esbuild@0.25.12)(lightningcss@1.33.0)(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       cssnano: 7.1.9(postcss@8.5.33)
       jest-worker: 29.7.0
       postcss: 8.5.33
-      schema-utils: 4.8.3(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      schema-utils: 4.8.3(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       serialize-javascript: 7.1.4
-      webpack: 5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
+      webpack: 5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
     optionalDependencies:
+      esbuild: 0.25.12
       lightningcss: 1.33.0
 
   css-select@6.0.0:
@@ -7062,6 +7107,8 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 3.0.0
 
+  marked@14.0.0: {}
+
   math-intrinsics@1.1.0: {}
 
   mdast-util-to-hast@13.2.2:
@@ -7109,24 +7156,25 @@ snapshots:
     dependencies:
       mime-db: 1.52.0
 
-  mini-css-extract-plugin@2.10.2(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
+  mini-css-extract-plugin@2.10.2(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
     dependencies:
-      schema-utils: 4.8.3(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      schema-utils: 4.8.3(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       tapable: 2.3.4
-      webpack: 5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
+      webpack: 5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
 
   minimatch@11.0.13:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.13
 
-  minimizer-webpack-plugin@5.14.1(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
+  minimizer-webpack-plugin@5.14.1(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.5(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      schema-utils: 4.8.5(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       terser: 5.51.4
-      webpack: 5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
+      webpack: 5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
     optionalDependencies:
+      esbuild: 0.25.12
       lightningcss: 1.33.0
       postcss: 8.5.33
       sharp: 0.35.5(@types/node@24.19.2)
@@ -7134,6 +7182,11 @@ snapshots:
   minisearch@7.2.0: {}
 
   mitt@3.0.1: {}
+
+  monaco-editor@0.55.1:
+    dependencies:
+      dompurify: 3.5.1
+      marked: 14.0.0
 
   ms@2.1.3: {}
 
@@ -7452,6 +7505,10 @@ snapshots:
 
   quansync@1.0.0: {}
 
+  quickjs-emscripten-core@0.32.0:
+    dependencies:
+      '@jitl/quickjs-ffi-types': 0.32.0
+
   readdirp@5.1.1: {}
 
   reduce-configs@1.1.2: {}
@@ -7580,23 +7637,23 @@ snapshots:
 
   sax@1.6.1: {}
 
-  schema-utils@4.8.3(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
+  schema-utils@4.8.3(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
+      webpack: 5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
 
-  schema-utils@4.8.5(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
+  schema-utils@4.8.5(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
+      webpack: 5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))
 
   search-insights@2.17.3: {}
 
@@ -7975,7 +8032,7 @@ snapshots:
 
   universalify@2.0.1: {}
 
-  unocss@66.13.0(@oxc-project/types@0.156.0)(cac@7.1.0)(rolldown@1.2.19)(rollup@4.68.6)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4)):
+  unocss@66.13.0(@oxc-project/types@0.156.0)(cac@7.1.0)(rolldown@1.2.19)(rollup@4.68.6)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4)):
     dependencies:
       '@unocss/cli': 66.13.0
       '@unocss/core': 66.13.0
@@ -7994,7 +8051,7 @@ snapshots:
       '@unocss/transformer-compile-class': 66.13.0
       '@unocss/transformer-directives': 66.13.0
       '@unocss/transformer-variant-group': 66.13.0
-      '@unocss/vite': 66.13.0(cac@7.1.0)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4))
+      '@unocss/vite': 66.13.0(cac@7.1.0)(srvx@1.0.8)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4))
     transitivePeerDependencies:
       - '@devframes/agentic'
       - '@oxc-project/types'
@@ -8049,7 +8106,7 @@ snapshots:
       lightningcss: 1.33.0
       terser: 5.51.4
 
-  vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4):
+  vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -8058,6 +8115,7 @@ snapshots:
       tinyglobby: 0.2.17
     optionalDependencies:
       '@types/node': 24.19.2
+      esbuild: 0.25.12
       fsevents: 2.3.3
       jiti: 2.7.0
       terser: 5.51.4
@@ -8115,10 +8173,10 @@ snapshots:
       - universal-cookie
       - yaml
 
-  vitest@4.1.12(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4)):
+  vitest@4.1.12(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4))
+      '@vitest/mocker': 4.1.12(vite@8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -8135,7 +8193,7 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vite: 8.3.8(@types/node@24.19.2)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.3.8(@types/node@24.19.2)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 24.19.2
@@ -8167,9 +8225,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vue-lynx@0.5.1(@lynx-js/lynx-core@0.1.4)(@rsbuild/core@1.7.3)(@rsbuild/plugin-vue@1.2.9(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@5.9.3)))(@types/react@18.3.31)(tslib@2.9.1)(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
+  vue-lynx@0.5.1(@lynx-js/lynx-core@0.1.4)(@rsbuild/core@1.7.3)(@rsbuild/plugin-vue@1.2.9(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@5.9.3)))(@types/react@18.3.31)(tslib@2.9.1)(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))):
     dependencies:
-      '@lynx-js/css-extract-webpack-plugin': 0.7.0(@lynx-js/template-webpack-plugin@0.10.9(@lynx-js/lynx-core@0.1.4)(tslib@2.9.1))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      '@lynx-js/css-extract-webpack-plugin': 0.7.0(@lynx-js/template-webpack-plugin@0.10.9(@lynx-js/lynx-core@0.1.4)(tslib@2.9.1))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       '@lynx-js/react': 0.116.5(@types/react@18.3.31)
       '@lynx-js/runtime-wrapper-webpack-plugin': 0.1.3
       '@lynx-js/template-webpack-plugin': 0.10.9(@lynx-js/lynx-core@0.1.4)(tslib@2.9.1)
@@ -8219,7 +8277,7 @@ snapshots:
 
   webpack-sources@3.7.1: {}
 
-  webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)):
+  webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)):
     dependencies:
       '@types/estree': 1.0.10
       '@types/json-schema': 7.0.15
@@ -8233,8 +8291,8 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.14.1(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
-      schema-utils: 4.8.5(webpack@5.112.2(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      minimizer-webpack-plugin: 5.14.1(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2))(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
+      schema-utils: 4.8.5(webpack@5.112.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.19.2)))
       tapable: 2.3.4
       watchpack: 2.6.4
       webpack-sources: 3.7.1

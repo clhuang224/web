@@ -10,4 +10,5 @@ src/content/generated/
 docs/.vitepress/cache
 docs/.vitepress/.temp
 public/fonts/
+.playground/
 .pnpm-store/

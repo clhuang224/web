@@ -15,6 +15,7 @@ export default tseslint.config(
       'work/**',
       'src/styles/uno.css',
       'src/content/generated/**',
+      '.playground/**',
       'src/assets/**',
       'src/App.css',
     ],
