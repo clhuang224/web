@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { tagColor } from '../content/tags'
 
-defineProps<{ tags: readonly string[] }>()
+defineProps<{
+  tags: readonly string[]
+  labels?: Readonly<Record<string, string>>
+}>()
 </script>
 
 <template>
@@ -11,7 +14,7 @@ defineProps<{ tags: readonly string[] }>()
       :key="tag"
       class="tag"
       :style="{ backgroundColor: tagColor(tag) }"
-      >{{ tag }}</text
+      >{{ labels?.[tag] ?? tag }}</text
     ></view
   >
 </template>

@@ -1,4 +1,11 @@
 import type { Localized } from '../domain/site'
+import type { DifficultyTag } from './playground'
+
+export const difficultyLabels = {
+  'zh-TW': { Easy: '簡單', Medium: '中等', Hard: '困難' },
+  en: { Easy: 'Easy', Medium: 'Medium', Hard: 'Hard' },
+  ja: { Easy: '初級', Medium: '中級', Hard: '上級' },
+} satisfies Localized<Record<DifficultyTag, string>>
 
 interface SiteCopy {
   home: string

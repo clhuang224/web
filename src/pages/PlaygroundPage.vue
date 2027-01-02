@@ -5,13 +5,15 @@ import { playgroundIntro } from '../content/generated/playground-intro'
 import TagList from '../components/TagList.vue'
 import SectionTitle from '../components/SectionTitle.vue'
 import { useSite } from '../app/context'
-import { copy } from '../content/copy'
+import { copy, difficultyLabels } from '../content/copy'
+import { difficultyTag, difficultyLevels } from '../content/playground'
 import problems from '../content/generated/problems.json'
 
 const { state, navigate } = useSite()
 const text = computed(() => copy[state.value.locale])
-const levels = ['all', 'easy', 'medium', 'hard'] as const
-const level = ref<(typeof levels)[number]>('all')
+const difficulties = computed(() => difficultyLabels[state.value.locale])
+const levels = [{ value: 'all', tag: null }, ...difficultyLevels] as const
+const level = ref<(typeof levels)[number]['value']>('all')
 const visible = computed(() =>
   problems.filter((p) => level.value === 'all' || p.difficulty === level.value),
 )
@@ -36,15 +38,15 @@ function displayName(name: string) {
     <view class="playground-levels">
       <view
         v-for="item in levels"
-        :key="item"
+        :key="item.value"
         class="pill-button"
-        :class="{ 'pill-button-outline': item !== level }"
+        :class="{ 'pill-button-outline': item.value !== level }"
         accessibility-role="button"
-        :accessibility-selected="String(level === item)"
-        @tap="level = item"
+        :accessibility-selected="String(level === item.value)"
+        @tap="level = item.value"
       >
         <text class="pill-label">{{
-          item === 'all' ? text.allLevels : displayName(item)
+          item.tag ? difficulties[item.tag] : text.allLevels
         }}</text></view
       >
     </view>
@@ -59,7 +61,10 @@ function displayName(name: string) {
       >
         <view class="playground-meta">
           <text class="playground-id">#{{ problem.id }}</text>
-          <TagList :tags="[displayName(problem.difficulty)]" />
+          <TagList
+            :tags="[difficultyTag(problem.difficulty)]"
+            :labels="difficulties"
+          />
         </view>
         <text class="card-title">{{ problem.title }}</text>
         <text class="playground-methods">{{

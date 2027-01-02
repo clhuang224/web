@@ -57,7 +57,7 @@ function show(item: Fixture, result?: Result) {
   field(t.expected, JSON.stringify(item.expected))
   if (result) {
     if (!result.timedOut) field(t.actual, result.error ?? result.actual ?? '')
-    if (result.logs.length) field('Console', result.logs.join('\n'))
+    if (result.logs.length) field(t.console, result.logs.join('\n'))
   }
   results.append(box)
 }
@@ -192,5 +192,6 @@ async function start() {
   if (!matchMedia('(pointer:coarse)').matches) await toggleEditor()
 }
 start().catch((error) => {
-  status.textContent = t.error + ' ' + String(error)
+  console.error(error)
+  status.textContent = t.loadError
 })
