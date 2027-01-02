@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Playground · Lynn’s</title>
+    <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header><h1 id="title">Playground</h1></header>
+    <main>
+      <section class="editor-pane">
+        <div class="bar">
+          <label for="solution" id="solution-label"></label>
+          <select id="solution"></select>
+          <button id="mode">
+            <img id="mode-icon" width="19" height="19" alt="" />
+          </button>
+          <button id="reset">
+            <img src="./refresh-line.svg" width="19" height="19" alt="" />
+          </button>
+        </div>
+        <div id="editor" hidden></div>
+        <textarea
+          id="plain"
+          aria-label="TypeScript"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          autocorrect="off"
+        ></textarea>
+      </section>
+      <section class="tests">
+        <div class="bar">
+          <label for="case" id="case-label"></label>
+          <select id="case"></select>
+          <button id="run"></button>
+        </div>
+        <div class="output">
+          <div id="status" role="status"></div>
+          <div id="results" aria-live="polite"></div>
+          <footer>
+            <a
+              id="licenses"
+              href="./licenses.txt"
+              target="_blank"
+              rel="noopener"
+            ></a>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,11 +1,6 @@
-import { readFile, mkdir, writeFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
+import { writeRemixIcons } from './lib/remix-icons.mjs'
 
-const require = createRequire(import.meta.url)
-const { icons } = JSON.parse(
-  await readFile(require.resolve('@iconify-json/ri/icons.json'), 'utf8'),
-)
-const names = [
+await writeRemixIcons('public/images/icons', [
   'github-line',
   'soundcloud-line',
   'translate-2',
@@ -18,14 +13,4 @@ const names = [
   'pause-line',
   'play-line',
   'close-line',
-]
-await mkdir('public/images/icons', { recursive: true })
-for (const name of names) {
-  const icon = icons[name]
-  if (!icon) throw new Error(`Missing Remix Icon: ${name}`)
-  const body = icon.body.replaceAll('currentColor', '#456065')
-  await writeFile(
-    `public/images/icons/${name}.svg`,
-    `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">${body}</svg>\n`,
-  )
-}
+])

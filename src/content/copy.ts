@@ -1,7 +1,16 @@
 import type { Localized } from '../domain/site'
+import type { DifficultyTag } from './playground'
+
+export const difficultyLabels = {
+  'zh-TW': { Easy: '簡單', Medium: '中等', Hard: '困難' },
+  en: { Easy: 'Easy', Medium: 'Medium', Hard: 'Hard' },
+  ja: { Easy: '初級', Medium: '中級', Hard: '上級' },
+} satisfies Localized<Record<DifficultyTag, string>>
 
 interface SiteCopy {
   home: string
+  playground: string
+  allLevels: string
   portfolio: string
   about: string
   guide: string
@@ -48,6 +57,8 @@ interface SiteCopy {
 export const copy = {
   'zh-TW': {
     home: '首頁',
+    playground: '遊樂場',
+    allLevels: '全部',
     portfolio: '作品',
     about: '關於',
     guide: '幕後',
@@ -92,6 +103,8 @@ export const copy = {
   },
   en: {
     home: 'Home',
+    playground: 'Playground',
+    allLevels: 'All',
     portfolio: 'Portfolio',
     about: 'About',
     guide: 'Behind the scenes',
@@ -139,6 +152,8 @@ export const copy = {
   },
   ja: {
     home: 'ホーム',
+    playground: '遊園地',
+    allLevels: 'すべて',
     portfolio: '作品',
     about: '紹介',
     guide: '舞台裏',

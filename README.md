@@ -54,7 +54,17 @@ The preview serves `dist/` at [localhost:4173](http://localhost:4173), including
 
 Edit original writing in [About Markdown](src/content/about.md) and per-drawing files such as [drawing 01](src/content/doodles/20210730230700.md). Drawing files share their image basename and carry a quoted two-digit `id`. These sources retain their original wording in every locale and have an optional quoted `date` frontmatter field. Development and production builds regenerate their typed content; `pnpm run generate:content` also runs that step directly. See the [content maintenance guide](docs/guide/zh-TW/maintaining-content.md) for supported Markdown and date-based image names.
 
-`pnpm run generate` rebuilds typed Markdown content and doodle placeholders offline. The output in `src/content/generated/` is ignored by Git. Development, builds, type checks, and tests run this step automatically. The tracked [GitHub snapshot](src/content/snapshots/repositories.ts) keeps project details available offline. Builds refresh it when GitHub is reachable.
+`pnpm run generate` rebuilds typed Markdown content, doodle placeholders, and the Playground catalog. The output in `src/content/generated/` is ignored by Git. Development, builds, type checks, and tests run this step automatically. The tracked [GitHub snapshot](src/content/snapshots/repositories.ts) keeps project details available offline. Builds refresh it when GitHub is reachable.
+
+## Playground
+
+Open [Playground](http://localhost:3000/playground) to browse the TypeScript notes. Each problem has a stable four-digit URL such as `/playground/0001`. Run checks the current draft against the selected test case. Switching solutions keeps drafts in memory until the page closes or reloads.
+
+Edit the three introductions in [src/content/playground](src/content/playground). The importer reads a pinned commit from [leetcode-note](https://github.com/clhuang224/leetcode-note). It uses the local Git objects in `../leetcode-note` when available. Otherwise it fetches the commit once into `node_modules/.cache`. A clean build requires Git, tar, and access to GitHub unless the local repository contains the commit.
+
+To update the catalog, change the revision in `scripts/import-playground.mjs` and run `pnpm run import:playground`. Review new solutions and test data for publication rights before committing. The importer excludes case names containing `example` regardless of case and omits constraints. Each problem needs a small, original first case. Follow the [temporary fixture retirement plan](docs/plan.md#playground-test-cases) when updating the pinned revision. Check the argument adapter in `runner.ts` for multi-argument, linked-list, or in-place solutions.
+
+Development startup and production builds bundle the editor and workers. Run `pnpm run build:playground` after editing them during development, then reload the problem page.
 
 ## Checks
 

@@ -1,3 +1,4 @@
+import { editorPath } from '../content/playground'
 import { blogOrigin, blogPath, blogUrl } from '../content/articles'
 import { copy } from '../content/copy'
 import { chapterFromGuidePath, guidePath } from '../content/guide'
@@ -28,6 +29,8 @@ function createLoader(shadow: ShadowRoot) {
 }
 
 function embedSource(slot: HTMLElement, state: HostState) {
+  if (slot.classList.contains('embed-playground'))
+    return editorPath(state.locale, state.id)
   if (slot.classList.contains('embed-blog'))
     return blogUrl(state.page === 'post' ? state.id : null)
   return guidePath(state.page === 'chapter' ? state.id : null)
@@ -61,7 +64,8 @@ export function createEmbeds(
     const state = stateFromLocation()
     const blog = slot.classList.contains('embed-blog')
     const source = embedSource(slot, state)
-    const key = blog ? source : 'guide'
+    const playground = slot.classList.contains('embed-playground')
+    const key = blog || playground ? source : 'guide'
     if (frame && slot.contains(frame) && frame.dataset.key === key) return
     frame?.remove()
     slot.querySelector('.embed-loader')?.remove()
@@ -69,7 +73,8 @@ export function createEmbeds(
     const next = document.createElement('iframe')
     next.className = 'embedded-page'
     next.dataset.key = key
-    next.title = copy[state.locale][blog ? 'blog' : 'guide']
+    next.title =
+      copy[state.locale][playground ? 'playground' : blog ? 'blog' : 'guide']
     next.src = source
     next.style.cssText = 'flex:1;width:100%;height:100%;border:0;display:block'
     next.addEventListener('load', () => loader.remove(), { once: true })

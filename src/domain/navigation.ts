@@ -13,6 +13,7 @@ export type RouteCatalog = Record<DetailPage, readonly string[]>
 const listSegments: Record<ListPage, string> = {
   home: '',
   portfolio: 'portfolio',
+  playground: 'playground',
   drawings: 'drawings',
   about: 'about',
   guide: 'behind-the-scenes',
@@ -21,6 +22,7 @@ const listSegments: Record<ListPage, string> = {
 
 const detailSegments: Record<DetailPage, string> = {
   project: 'portfolio',
+  problem: 'playground',
   drawing: 'drawing',
   chapter: 'behind-the-scenes',
   post: 'blog',

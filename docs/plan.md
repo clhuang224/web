@@ -114,7 +114,7 @@ The foundation uses VueLynx 0.5.1, Rspeedy 0.13.5, and Rsbuild 1.7.3. VueLynx's 
 
 pnpm, strict TypeScript, ESLint, Prettier, and Vitest are configured. Husky hooks check commit subjects, run lint, typecheck, and formatting before commits, and run tests before pushes. A GitHub Actions workflow runs the full check and build. Engineering conventions are adapted to Lynx rather than assuming a Vue DOM template or its Vite plugins can supply this application.
 
-UnoCSS runs as a build-time CLI and watch process. Semantic CSS variables and component styles live separately from generated utilities. The original brand SVGs and drawings are preserved; eleven Remix Icon SVGs are exported locally for interface controls and platform links.
+UnoCSS runs as a build-time CLI and watch process. Semantic CSS variables and component styles live separately from generated utilities. The original brand SVGs and drawings are preserved; Remix Icon SVGs are exported locally for interface controls and platform links.
 
 The browser host provides loading/error fallbacks and updates HTML language and page metadata from the URL. It does not prerender the Lynx page content. Search indexing and social share previews remain hosting/rendering work; client-side metadata updates alone do not establish those outcomes.
 
@@ -165,3 +165,14 @@ Implemented structure and data flow belong in [the architecture document](archit
 The [Traditional Chinese guide](guide/zh-TW/index.md) is authored as seventeen linked pages for visitors and Vue developers. It covers current implementation, maintenance exercises, native comparisons, and explicitly unimplemented experiments, with source links and explicit verification boundaries. Developer reference remains in the architecture and asset documents.
 
 VitePress builds the guide independently into `dist/guide/`, and the sidebar links to it as described in the [integration contract](site-integration.md).
+
+## Playground test cases
+
+The original notes should own the test data. A temporary case in `src/content/playground/samples.ts` keeps a problem runnable when the published cases are missing or suitable only for stress testing.
+
+1. Add a small, independently written case to the original project. Give it a descriptive name and put it first among the publishable cases. Keep official examples identifiable and excluded.
+2. Update the pinned revision and inspect the imported input and expected result. Confirm that every solution passes the first public case within the editor's time limit.
+3. Remove that problem's temporary entry and its localized `sampleNames` together. Run the Playground tests and check the default selection in the editor. Repeat per problem.
+4. Once all problems use upstream cases, remove the temporary data, local labels, and fallback logic. Keep the test that runs every solution against its first case.
+
+Keep constraint descriptions out of the published catalog until their wording and publication scope have been reviewed.

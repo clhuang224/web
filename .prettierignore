@@ -8,6 +8,7 @@ src/styles/uno.css
 docs/.vitepress/cache
 docs/.vitepress/.temp
 public/fonts/
+.playground/
 codex-talk.md
 user-to-agents.md
 .pnpm-store

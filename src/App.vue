@@ -42,12 +42,16 @@ const navigation: ListPage[] = [
   'home',
   'blog',
   'portfolio',
+  'playground',
   'drawings',
   'about',
 ]
 const section = computed(() => sectionOf(state.value.page))
 const inGuide = computed(() => section.value === 'guide')
-const embedded = computed(() => inGuide.value || section.value === 'blog')
+const embedded = computed(
+  () =>
+    inGuide.value || section.value === 'blog' || state.value.page === 'problem',
+)
 
 function select(item: ListPage) {
   navigate(item)

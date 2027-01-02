@@ -10,8 +10,8 @@ The site is a frontend-only VueLynx application with a browser host. Home, Portf
 src/
   domain/       Shared types and pure navigation, carousel, and repository rules
   content/      Localized interface copy, projects, doodles, route catalog, articles
-  content/generated/  Ignored Markdown modules and doodle placeholders
-  content/snapshots/  Versioned GitHub data for offline use
+  content/generated/  Ignored Markdown modules, doodle placeholders and Playground data
+  content/snapshots/  Versioned repository summaries
   platform/     VueLynx adapter for the SiteHost native-module bridge
   app/          Shared site context and memory router
   components/   Carousel, cards, section titles, buttons, tags, platform links
@@ -60,14 +60,16 @@ Vue Router is pinned to the 4.x line. Version 5 compares rendered elements with 
 
 ## Languages And URLs
 
-| Page      | Traditional Chinese | English and Japanese |
-| --------- | ------------------- | -------------------- |
-| Home      | `/`                 | `/en/`, `/ja/`       |
-| Portfolio | `/portfolio`        | `/en/portfolio`      |
-| Project   | `/portfolio/{id}`   | `/en/portfolio/{id}` |
-| Drawings  | `/drawings`         | `/en/drawings`       |
-| Drawing   | `/drawing/{id}`     | `/en/drawing/{id}`   |
-| About     | `/about`            | `/en/about`          |
+| Page       | Traditional Chinese | English and Japanese  |
+| ---------- | ------------------- | --------------------- |
+| Home       | `/`                 | `/en/`, `/ja/`        |
+| Portfolio  | `/portfolio`        | `/en/portfolio`       |
+| Project    | `/portfolio/{id}`   | `/en/portfolio/{id}`  |
+| Playground | `/playground`       | `/en/playground`      |
+| Problem    | `/playground/{id}`  | `/en/playground/{id}` |
+| Drawings   | `/drawings`         | `/en/drawings`        |
+| Drawing    | `/drawing/{id}`     | `/en/drawing/{id}`    |
+| About      | `/about`            | `/en/about`           |
 
 Japanese uses the same paths with the `/ja` prefix. Project IDs are slugs such as `queener`; drawing IDs are the two-digit catalog numbers `01`–`14`.
 
@@ -131,3 +133,13 @@ The independently hosted blog owns article bodies and article URLs. External pro
 The asset catalog owns the mapping from original exports to the current filenames. Original file contents were preserved during organization.
 
 Remaining product choices and editorial work belong in the [product plan](plan.md). Source-art provenance, icon licensing, and filename mapping belong in [the asset catalog](assets.md).
+
+## Playground
+
+VueLynx renders the problem catalog and navigation. Only the small catalog enters the application bundle. The browser embeds a separate same-origin editor document, and standalone Lynx loads that document in a WebView using the configured host. The host serves the editor and one JSON file per problem from `/playground-assets/`. The editor loads Monaco on demand, with a plain text option that starts by default on coarse pointers. Native use requires a WebView with module workers and WebAssembly and access to the host.
+
+The editor sends the selected draft and fixtures to a disposable module worker. TypeScript transpiles the draft without type checking. Each synchronous execution runs in a fresh QuickJS guest with no browser bindings. The worker limits guest memory to 32 MiB, interrupts cases after about 1.2 seconds, and caps log output. The editor terminates the worker after 15 seconds or on Stop. Elapsed time includes initialization and serialization, so it cannot be compared directly with online judge timings. Results are local feedback, not a trusted grading service.
+
+The three introductions use the shared Markdown renderer. Editor controls and sample inputs live in `src/content/playground/`. The importer reads a pinned Git tree, so local edits to the original notes cannot enter a release. Only the generated catalog, filtered data, and license remain in the ignored content directory.
+
+The import script reads test metadata with the TypeScript parser and evaluates only selected input and expected expressions in QuickJS. It keeps original source comments and inlines the local linked-list class for problem 0002. Public fixtures and code are readable by visitors. Never include restricted examples, problem statements, or private data.

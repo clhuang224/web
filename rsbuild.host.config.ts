@@ -9,6 +9,7 @@ export default defineConfig({
     copy: [{ from: './src/host/site-host.mjs', to: 'site-host.js' }],
   },
   server: {
+    publicDir: [{ name: 'public' }, { name: '.playground' }],
     port: 3000,
     strictPort: true,
     host: process.env.LYNX_DEV_HOST,

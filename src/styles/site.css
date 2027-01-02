@@ -387,7 +387,7 @@
 .tag {
   font-size: 13px;
   line-height: 22px;
-  color: #ffffff;
+  color: var(--color-ink);
   padding: 0px 11px;
   border-radius: 11px;
 }
@@ -781,4 +781,78 @@
   top: 0px;
   width: 100%;
   height: 100%;
+}
+
+.playground-intro {
+  gap: 8px;
+}
+.playground-intro .markdown-inline,
+.playground-methods {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+.playground-levels,
+.playground-header,
+.playground-meta,
+.playground-grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.playground-levels {
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.playground-levels .pill-button {
+  padding: 7px 12px;
+}
+.playground-header,
+.playground-meta {
+  justify-content: space-between;
+}
+.playground-header {
+  padding: 10px 16px 4px;
+}
+.playground-source {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: 12px;
+  padding: 7px 12px;
+}
+.playground-source-text {
+  font-size: 16px;
+}
+.playground-grid {
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 18px;
+}
+.playground-card {
+  flex: 1 1 30%;
+  min-width: 225px;
+  max-width: 48%;
+  padding: 16px 18px 18px;
+  gap: 10px;
+  box-shadow: 0px 2px 6px rgba(31, 41, 41, 0.1);
+}
+.playground-meta .tags {
+  padding-top: 0px;
+  margin-top: 0px;
+}
+.playground-id {
+  color: var(--color-accent-ink);
+  font-size: 15px;
+}
+.site-shell-compact .playground-card {
+  flex: 0 0 100%;
+  min-width: 0px;
+  max-width: 100%;
+}
+.site-shell-compact .playground-levels {
+  gap: 6px;
+}
+.site-shell-compact .playground-levels .pill-button {
+  padding: 7px 10px;
 }

@@ -115,6 +115,7 @@ describe('published content resources', () => {
     const tags = new Set(
       [...projects, ...selectedArticles].flatMap((item) => item.tags),
     )
+    for (const level of ['Easy', 'Medium', 'Hard']) tags.add(level)
     for (const tag of tags) expect(tagColors[tag]).toMatch(/^#[0-9a-f]{6}$/)
     const colors = Object.values(tagColors)
     expect(new Set(colors).size).toBe(colors.length)

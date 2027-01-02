@@ -18,12 +18,16 @@ export function asset(path: string) {
   return isStandalone() ? `${publicOrigin}${path}` : path
 }
 
-const guideOrigin = import.meta.env.DEV
+const embedOrigin = import.meta.env.DEV
   ? import.meta.env.DEV_HOST_ORIGIN
   : 'https://lynns.me'
 
+export function playgroundUrl(path: string) {
+  return embedOrigin + path
+}
+
 export function guideUrl(chapter: string | null) {
-  return `${guideOrigin}${guidePath(chapter)}?embedded`
+  return `${embedOrigin}${guidePath(chapter)}?embedded`
 }
 
 function globalNumber(props: object, key: string) {
